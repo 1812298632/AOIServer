@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="false">
+    <!--定义日志文件的存储地址 -->
+    <property name="LOG_HOME" value="/opt/cowin/AOI"/>
+    <property name="LOG_FILE" value="AOI"/>
+
+    <!--<property name="COLOR_PATTERN" value="%black(%contextName-) %red(%d{yyyy-MM-dd HH:mm:ss}) %green([%thread]) %highlight(%-5level) %boldMagenta( %replace(%caller{1}){'\t|Caller.{1}0|\r\n', ''})- %gray(%msg%xEx%n)" />-->
+    <!-- 控制台输出 -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}:%L - %msg%n</pattern>-->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %highlight(%-5level) %cyan(%logger{50}:%L) - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 按照每天生成日志文件 -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!--日志文件输出的文件名 -->
+            <FileNamePattern>${LOG_HOME}/${LOG_FILE}-%d{yyyy-MM-dd}.%i.log.gz</FileNamePattern>
+            <!--日志文件保留天数 -->
+            <MaxHistory>7</MaxHistory>
+            <maxFileSize>100MB</maxFileSize>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符 -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}:%L - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <appender name="ERRLOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <!--设置日志级别,过滤掉info日志,只输入error日志-->
+            <level>ERROR</level>
+        </filter>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!--日志文件输出的文件名 -->
+            <FileNamePattern>${LOG_HOME}/${LOG_FILE}-error-%d{yyyy-MM-dd}.%i.log.gz</FileNamePattern>
+            <!--日志文件保留天数 -->
+            <MaxHistory>7</MaxHistory>
+            <maxFileSize>100MB</maxFileSize>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符 -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}:%L - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <!-- 生成 error html格式日志开始 -->
+    <!--    <appender name="HTML" class="ch.qos.logback.core.FileAppender">-->
+    <!--        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">-->
+    <!--            &lt;!&ndash;设置日志级别,过滤掉info日志,只输入error日志&ndash;&gt;-->
+    <!--            <level>ERROR</level>-->
+    <!--        </filter>-->
+    <!--        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">-->
+    <!--            <layout class="ch.qos.logback.classic.html.HTMLLayout">-->
+    <!--                <pattern>%p%d%msg%M%F{32}%L</pattern>-->
+    <!--            </layout>-->
+    <!--        </encoder>-->
+    <!--        <file>${LOG_HOME}/error-log.html</file>-->
+    <!--    </appender>-->
+    <!--    &lt;!&ndash; 生成 error html格式日志结束 &ndash;&gt;-->
+
+    <!--    &lt;!&ndash; 每天生成一个html格式的日志开始 &ndash;&gt;-->
+    <!--    <appender name="FILE_HTML" class="ch.qos.logback.core.rolling.RollingFileAppender">-->
+    <!--        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">-->
+    <!--            &lt;!&ndash;日志文件输出的文件名 &ndash;&gt;-->
+    <!--            <FileNamePattern>${LOG_HOME}/jeecgboot-%d{yyyy-MM-dd}.%i.html</FileNamePattern>-->
+    <!--            &lt;!&ndash;日志文件保留天数 &ndash;&gt;-->
+    <!--            <MaxHistory>30</MaxHistory>-->
+    <!--            <MaxFileSize>10MB</MaxFileSize>-->
+    <!--        </rollingPolicy>-->
+    <!--        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">-->
+    <!--            <layout class="ch.qos.logback.classic.html.HTMLLayout">-->
+    <!--                <pattern>%p%d%msg%M%F{32}%L</pattern>-->
+    <!--            </layout>-->
+    <!--        </encoder>-->
+    <!--    </appender>-->
+    <!-- 每天生成一个html格式的日志结束 -->
+
+    <!--    <appender name="ELASTIC" class="cn.cowintech.logback.elasticsearch.ElasticsearchAppender">-->
+    <!--        <url>http://10.168.1.234:9200/_bulk;http://10.168.1.235:9200/_bulk;http://10.168.1.236:9200/_bulk</url>-->
+    <!--        &lt;!&ndash;        <url>http://localhost:9200/_bulk</url>&ndash;&gt;-->
+    <!--        <index>mes-svr-%date{yyyyMMdd}</index>-->
+    <!--        <type>web</type>-->
+
+    <!--        <connectTimeout>30000</connectTimeout> &lt;!&ndash; optional (in ms, default 30000) &ndash;&gt;-->
+    <!--        <errorsToStderr>false</errorsToStderr> &lt;!&ndash; optional (default false) &ndash;&gt;-->
+    <!--        <logsToStderr>false</logsToStderr> &lt;!&ndash; optional (default false) &ndash;&gt;-->
+    <!--        <rawJsonMessage>false</rawJsonMessage> &lt;!&ndash; optional (default false) &ndash;&gt;-->
+    <!--        <includeMdc>true</includeMdc> &lt;!&ndash; optional (default false) &ndash;&gt;-->
+    <!--        <excludedMdcKeys>transactionId</excludedMdcKeys>-->
+    <!--        <mdcPrefix>properties.</mdcPrefix>-->
+
+    <!--        <properties>-->
+    <!--            <property>-->
+    <!--                <name>hostname</name>-->
+    <!--                <value>${HOSTNAME}</value>-->
+    <!--                <allowEmpty>false</allowEmpty>-->
+    <!--            </property>-->
+    <!--            <property>-->
+    <!--                <name>env</name>-->
+    <!--                <value>sit</value>-->
+    <!--            </property>-->
+    <!--            <property>-->
+    <!--                <name>log.logger</name>-->
+    <!--                <value>%logger</value>-->
+    <!--            </property>-->
+    <!--            <property>-->
+    <!--                <name>log.level</name>-->
+    <!--                <value>%level</value>-->
+    <!--            </property>-->
+    <!--            <property>-->
+    <!--                <name>process.thread.name</name>-->
+    <!--                <value>%thread</value>-->
+    <!--            </property>-->
+    <!--            <property>-->
+    <!--                <name>error.stack_trace</name>-->
+    <!--                <value>%ex</value>-->
+    <!--            </property>-->
+    <!--            <property>-->
+    <!--                <name>transactionId</name>-->
+    <!--                <value>%X{transactionId}</value>-->
+    <!--            </property>-->
+    <!--            <property>-->
+    <!--                <name>method</name>-->
+    <!--                <value>%M</value>-->
+    <!--            </property>-->
+    <!--        </properties>-->
+    <!--        <headers>-->
+    <!--            <header>-->
+    <!--                <name>Content-Type</name>-->
+    <!--                <value>application/json</value>-->
+    <!--            </header>-->
+    <!--        </headers>-->
+    <!--    </appender>-->
+
+    <!--myibatis log configure -->
+    <logger name="com.apache.ibatis" level="DEBUG"/>
+    <logger name="java.sql.Connection" level="DEBUG"/>
+    <logger name="java.sql.Statement" level="DEBUG"/>
+    <logger name="java.sql.PreparedStatement" level="DEBUG"/>
+
+    <!-- 日志输出级别 -->
+    <root level="INFO">
+        <!--        <appender-ref ref="ELASTIC"/>-->
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="FILE"/>
+        <appender-ref ref="ERRLOG"/>
+    </root>
+
+</configuration>

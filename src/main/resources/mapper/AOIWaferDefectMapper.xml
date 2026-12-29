@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.cowin.njgz_aoi.mapper.AOIWaferDefectMapper">
+
+    <!--<select id="getAllWaferIdList" resultType="cn.cowin.njgz_aoi.dto.ImageDto">
+
+        select uuid, waferid
+        from AOIWAFERDEFECT
+
+    </select>-->
+
+    <select id="getToughbinNumberImageList" resultType="cn.cowin.njgz_aoi.dto.ImageDto">
+        select ROUGHBINNUMBER, listagg(IMAGELIST, ',') within group ( order by IMAGELIST) imageList
+        from AOIWAFERDEFECTLIST
+        where uuid in (select uuid from AOIWAFERDEFECT where WAFERID = #{waferId}
+          and stepid = #{stepID})
+          and IMAGELIST != '0'
+        group by ROUGHBINNUMBER
+    </select>
+    <select id="selectAoiWaferDefectList" resultType="cn.cowin.njgz_aoi.entity.AOIWaferDefect">
+
+        select a.*, n.STEPID
+        from AOIWAFERDEFECT a
+                 left join AOIWaferDefectAnalysis n on a.UUID = n.uuid
+        where 1 = 1
+
+
+    </select>
+    <select id="getAllWaferIdList" resultType="cn.cowin.njgz_aoi.dto.OptionDto">
+        select distinct WAFERID as label, WAFERID as value
+        from AOIWAFERDEFECT
+    </select>
+    <select id="getStepIdList" resultType="cn.cowin.njgz_aoi.dto.OptionDto">
+
+        select distinct STEPID as label, STEPID as value
+        from AOIWAFERDEFECT A2
+        where A2.WAFERID =#{waferID}
+
+    </select>
+
+</mapper>

@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: njgz_AOI
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:orcl
+    username: system
+    password: system
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      pool-name: SpringBootHikariCP
+      max-lifetime: 60000
+      connection-timeout: 30000
+  mybatis-plus:
+    mapper-locations: classpath:mapper/*.xml
+    type-aliases-package: cn.cowin.njgz_aoi.entity
+    global-config:
+      db-config:
+        db-type: oracle
+    configuration:
+      map-underscore-to-camel-case: false
+server:
+  port: 8001
+aoifiles:
+  path:
+    waferdefect: E:\mes\AOI_Server\AOIFiles\WaferDefect
+    targetDefect: E:\mes\AOI_Server\AOIFiles\WaferIn\Success
+    failDefect: E:\mes\AOI_Server\AOIFiles\WaferIn\Fail
+file:
+  sleep: 2000
+
+
+schedul:
+  #fiveMinute: 0 */5 * * * ?
+  fiveMinute: 0/30 * * * * ?
+

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.cowin.njgz_aoi.mapper.AOIWaferDefectListMapper">
+
+    <select id="getWaferDefectList" resultType="cn.cowin.njgz_aoi.entity.AOIWaferDefectList">
+
+        select #{stepID} as stepId , #{waferID} as waferId,  case
+        when ROUGHBINNUMBER = 1 then '&gt;1um'
+        when ROUGHBINNUMBER = 2 then '1-2um'
+        when ROUGHBINNUMBER = 3 then '>2um'
+        when ROUGHBINNUMBER = 4 then '像素缺角'
+        when ROUGHBINNUMBER = 6 then '颗粒≥3um'
+        when ROUGHBINNUMBER = 7 then '颗粒≤3um'
+        when ROUGHBINNUMBER = 8 then '子像素腐蚀'
+        when ROUGHBINNUMBER = 9 then '像素连接>3um'
+        when ROUGHBINNUMBER = 10 then '像素连接&lt;3um'
+        when ROUGHBINNUMBER = 5 then '钨孔'
+        when ROUGHBINNUMBER = 99 then '误抓'
+        when ROUGHBINNUMBER = 11 then '边框颗粒'  end as roughBinNumberTmp ,A2.*
+        from AOIWAFERDEFECTLIST A2
+        where A2 .UUID =#{uuid}
+
+    </select>
+</mapper>
